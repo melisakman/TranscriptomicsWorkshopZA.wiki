@@ -7,12 +7,19 @@ It would be good if you could have a look at this preparation material before yo
 We will be using the terminal window quite a lot in this workshop. If you are no familiar with the terminal, it is basically a text based interface. So like Windows but with no windows. If youdo not know how to open one go ahead and search for it in your search bar. I will spend 10 minutes on how to use some basic but very useful comments such as:
 
 `cd` # change directory
+
 `ls` # list 
+
 `cp` # copy
+
 `rm` # remove
+
 `mv` # move
+
 `grep` # search strings in a file
+
 `cat` # concatenate
+
 
 Now you are more familiar with the terminal, let's set up your git rep. This is our basic way of sharing data and scripts for the workshop.
 
