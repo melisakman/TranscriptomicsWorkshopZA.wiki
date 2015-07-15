@@ -1,4 +1,4 @@
-ATTN! We will be using Mac/Linux systems during the workshop. If your laptop does not support these systems, you can form groups with others or simply go over the pipeline with me. 
+ATTN! We will be using Mac systems during the workshop (mostly in R applications), however many of the tools available run on Linux based systems. Although tehya re extremenly similar some programs still work the same in the two systems. For this reason, we will not be performing the CPU/memory demanding steps although we will go over them. This is because we have limited time to use remote connections to Linux based clusters (such as Amazon cloud). If your laptop does not support Linux/MacOS systems, you can form groups with others or simply go over the pipeline with me. 
 
 ## Learning goals:
 
@@ -51,8 +51,12 @@ Now you should have this folder with the data and some manuals and scripts.
 
 ## Downloading the programs to use
 
-`sudo chmod a+rwxt /mnt
+If you do not have R, please download and make sure that it is running. 
+http://www.r-project.org/
 
-sudo apt-get update
+Then open R and download edgeR package by:
 
-sudo apt-get install -y trimmomatic fastqc`
+`source("http://bioconductor.org/biocLite.R")
+
+biocLite("edgeR")`
+
