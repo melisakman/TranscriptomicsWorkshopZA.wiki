@@ -1,20 +1,16 @@
-
-
-## How does a transcriptomics dataset look like?
+## How does a sequence dataset look like?
 Raw sequence fastq files from the sequencing facility:
 
 `@DJB77P1:454:H0FA5ADXX:2:1101:1969:2190 1:N:0:
 AGGGAGAAAATAGATAGACGAACACAGATTGAACCTTAAATGTCTGCAAGAAAGATTACAATCAAGCTATTTTGTCCTGCTTTGT
-
 +
-
 HHHJJIIHHGGGIJJJJJIJIJJJJJJJJJJIIJJJJJGJJJIJJJGJIJIHGHHHFFFFFFCEEDEEDDDEEDDDDDDDCDDDD`
 
 ## What to do after you get your gigs of data
 
 - Quality trimming removes bad reads
 - Demultiplexing parses the reads to the x number of individuals and from 1 fastq file, and you end up with x number of new files corresponding to your individuals
-- Do not forget to trim your adapter sequences
+- Do not forget to trim your adapter sequences (integrated in trimmomatic)
 - You map your reads to a reference. You do not have a reference? Do not worry, there is a solution to that and working with non-model organisms is awesome!
 
 ## How to construct a reference transcriptome
@@ -35,7 +31,7 @@ HHHJJIIHHGGGIJJJJJIJIJJJJJJJJJJIIJJJJJGJJJIJJJGJIJIHGHHHFFFFFFCEEDEEDDDEEDDDDDDD
 
 ## Finally your beautiful count data 
 
-After you map your reads to your reference, you count how many reads give hit to each contig and construct a matrix of count data with your individual names as columns and contig names as rows. Take a look at the countData.csv file.
+After you map your reads to your reference, you count how many reads give hit to each contig and construct a matrix of count data with your individual names as columns and contig names as rows. 
 
 
 # OK let's roll!
