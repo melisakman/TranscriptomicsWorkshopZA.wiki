@@ -52,5 +52,7 @@ Now you should have this folder with the data and some manuals and scripts.
 ## Downloading the programs to use
 
 `sudo chmod a+rwxt /mnt
+
 sudo apt-get update
+
 sudo apt-get install -y trimmomatic fastqc`
