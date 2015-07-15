@@ -1,18 +1,4 @@
-# Construct your tentative analysis pipeline: Things to think about
-- Sequencing platforms and details (length of reads, depth of sequencing, multiplexing options etc.)
-- Pre-processing your raw sequencing files (quality issues, demultiplexing, adapter trimming etc.)
-- Do you have a reference to map your reads?
-- How can you detect differentially expressed genes between populations coming from different environments?
-- How do you annotate your genes in case you are working with non-model organisms?
-- How do you make sense of a potentially huge list of genes that are differentially expressed between populations?
-- How do you relate these patterns to your environmental and trait variables? 
-- How do you confirm that the genes or gene groups you identify as important are indeed important in terms of evolutionary processes?
 
----------------------------------------------------------------------------------------
-##  Sequencing platforms
-- Illumina
-- PacBio
-- 454 Roche 
 
 ## How does a transcriptomics dataset look like?
 Raw sequence fastq files from the sequencing facility:
