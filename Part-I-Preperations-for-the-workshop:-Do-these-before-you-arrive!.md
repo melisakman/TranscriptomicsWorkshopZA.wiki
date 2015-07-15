@@ -54,7 +54,7 @@ Now you should have this folder with the data and some manuals and scripts.
 
 ## Downloading the programs to use
 
-If you do not have R, please download and make sure that it is running. 
+1. If you do not have R, please download and make sure that it is running. 
 http://www.r-project.org/
 
 Then open R and download edgeR package by:
@@ -62,4 +62,15 @@ Then open R and download edgeR package by:
 `source("http://bioconductor.org/biocLite.R")
 
 biocLite("edgeR")`
+
+2. Download the quality control tool fastqc here for either Linux or Mac and then install:
+
+http://www.bioinformatics.babraham.ac.uk/projects/download.html#fastqc
+
+3. Download the quality trimming tool here:
+
+http://www.usadellab.org/cms/?page=trimmomatic 
+
+
+
 
