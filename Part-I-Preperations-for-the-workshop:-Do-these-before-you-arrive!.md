@@ -13,32 +13,25 @@ It would be good if you could have a look at this preparation material before yo
 
 We will be using the terminal window quite a lot in this workshop. If you are not familiar with the terminal, it is basically a text based interface. So like Windows but with no windows. If you do not know how to open one go ahead and search for it in your search bar. I will spend 10 minutes on how to use some basic but very useful comments such as:
 
-`mor~$ ls
-Applications	Documents	Google Drive	Movies		Public		bootcamp
-DataAnalysis	Downloads	Library		Music		VirtualBox VMs	igv
-Desktop		Dropbox		MapManData	Pictures	blast2go	times.csv
-mor~$ mkdir RNAseq
-mor~$ ls
-Applications	Documents	Google Drive	Movies		Public		blast2go	times.csv
-DataAnalysis	Downloads	Library		Music		RNAseq		bootcamp
-Desktop		Dropbox		MapManData	Pictures	VirtualBox VMs	igv
-mor~$ cd RNAseq/
-mor~/RNAseq$ ls
-mor~/RNAseq$ `
+`ls` # lists what is in the current directory
 
-`ls` # list 
+`mkdir newdirectory` # make a new directory 
 
-`mkdir` # make a new directory
+`cd newdirectory` # change to newdirectory
 
-`cd` # change directory
+`cd ..` # change to one higher directory
 
-`cp` # copy
+`cd ../..` # change to 2 higher directory
 
-`rm` # remove
+`cp filename` # copy file
 
-`mv` # move
+`rm filename` # remove file
 
-`grep` # search strings in a file
+`mv file ../` # move file to 1 upper directory
+
+`grep "string" file` # search strings in a file
+
+`grep "string" file > newStringFile` # search strings in a file and write them to a new file called newStringFile
 
 `cat` # concatenate
 
