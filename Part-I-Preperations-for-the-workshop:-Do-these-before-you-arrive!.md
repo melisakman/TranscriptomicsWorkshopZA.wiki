@@ -48,3 +48,9 @@ Now you are more familiar with the terminal, let's set up your git rep. This is 
 `git clone https://github.com/melisakman/TranscriptomicsWorkshopZA.git`
 
 Now you should have this folder with the data and some manuals and scripts.
+
+## Downloading the programs to use
+
+`sudo chmod a+rwxt /mnt
+sudo apt-get update
+sudo apt-get install -y trimmomatic fastqc`
