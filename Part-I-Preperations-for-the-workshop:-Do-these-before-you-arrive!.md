@@ -1,13 +1,13 @@
-ATTN! We will be using Mac systems during the workshop (mostly in R applications), however many of the tools available run on Linux based systems. Although tehya re extremenly similar some programs still work the same in the two systems. For this reason, we will not be performing the CPU/memory demanding steps although we will go over them. This is because we have limited time to use remote connections to Linux based clusters (such as Amazon cloud). If your laptop does not support Linux/MacOS systems, you can form groups with others or simply go over the pipeline with me. 
+ATTN! We will be using Mac or Linux systems during the workshop (mostly in R applications), however many of the tools available run also on Windows. Although they are extremely similar some programs still work differently in Mac/Linux/Windows. Additionally, we will not be performing the CPU/memory demanding steps, nevertheless we will go over them. This is because we have limited time to use remote connections to Linux based clusters (such as Amazon cloud). If your laptop Is not set-up with the following instructions, you can also form groups with others.
 
 ## Learning goals:
 
 1. To learn basic command-line tools
 2. Learn about ways you can integrate RNA-seq in your research
 3. To have a sense of the tools that are used in RNA-seq analysis
-4. To see that it is not hard to do.
+4. But most importantly, to see that it is not hard to do.
 
-It would be good if you could have a look at this preparation material before you come to the workshop. There are also some things you should download and we might have limited internet connection during the workshop so better do it now. So come prepared, other wise you might delay the workshop and we might not be able to get through the most fun part!
+There are some things you should download and we might have limited internet connection during the workshop so better do it before. So come prepared, otherwise you might delay the workshop and we might not be able to get through the most fun part!
 
 ## Some terminal basics
 
@@ -15,9 +15,9 @@ We will be using the terminal window quite a lot in this workshop. If you are no
 
 `ls` # lists what is in the current directory
 
-`mkdir newdirectory` # make a new directory 
+`mkdir RNAseq` # make a new directory 
 
-`cd newdirectory` # change to newdirectory
+`cd RNAseq` # change to newdirectory
 
 `cd ..` # change to one higher directory
 
@@ -36,11 +36,11 @@ We will be using the terminal window quite a lot in this workshop. If you are no
 `cat` # concatenate
 
 
-Now you are more familiar with the terminal, let's set up your git rep. This is our basic way of sharing data and scripts for the workshop.
+Now you are more familiar with the terminal, let's set up your git rep. This is my basic way of sharing data and scripts for the workshop.
 
 ## How to set up your git
 
-What is git? Git is a version control protocol that would be very helpful when you are writing and editing things. This could be codes or word documents, it doesn't really matter. It helps you to document version of files in a very efficient way. We are not going to go over how to use git in this workshop, we will only use it to download files from the workshop webpage and also to follow the things we do via the wiki page.
+What is git? Git is a version control protocol that would be very helpful when you are writing and editing things, especially with collaborators. This could be codes or word documents, it doesn't really matter. It helps you to document version of files in a very efficient way. We are not going to go over how to use git in this workshop, we will only use it to download files from the workshop webpage and also to follow the things we do via the wiki page.
 
 - Open a terminal window
 - Go to the folder where you want to have your Project material with:
@@ -67,7 +67,7 @@ Then open R and download edgeR package by:
 
 biocLite("edgeR")`
 
-2. Download the quality control tool fastqc here for either Linux or Mac and then install:
+2. Download the quality control tool fastqc here for your operating system and then install:
 
 http://www.bioinformatics.babraham.ac.uk/projects/download.html#fastqc
 
@@ -75,6 +75,7 @@ http://www.bioinformatics.babraham.ac.uk/projects/download.html#fastqc
 
 http://www.usadellab.org/cms/?page=trimmomatic 
 
+Trimmomatic is a java based program, so you should also have java installed. Follow the instructions on Trimmomatic site. 
 
 
 
