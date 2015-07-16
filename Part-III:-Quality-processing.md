@@ -50,13 +50,13 @@ These might be in 1 file or multiple to enable faster download process. In order
 
 I use fastqc for quality control. See http://www.bioinformatics.babraham.ac.uk/projects/fastqc/
 
-`fastqc combined.fastq.gz`
+For Mac simply download the dmg file and open the app. It is pretty intuitive to use. In case you would like to run it from command line:
 
-This will produce a few files for you to look at. If you are running your scripts on a cluster, you might need to download them to your local computer. You can do this with scp:
+`fastqc forward.fastq reverse.fastq`
 
-`scp username@clustername/folder/combined_fastqc yourLocalFolder`
+This will produce a few stats for you to look at. 
 
-Simply unzip the folder and open the html document with your favorite browser. Since this is your raw data it might not look perfect, you will have some weird things going on especially at the start (up to 10 bp) which possibly arises from the random hexamers you are using for cDNA synthesis. Never mind these, we will trim them later.
+Since this is your raw data it might not look perfect, you will have some weird things going on especially at the start (up to 10 bp) which possibly arises from the random hexamers you are using for cDNA synthesis. Never mind these, we will trim them later.
 
 ## Quality trimming
 
@@ -74,7 +74,7 @@ TCGATGCATGACTAGATCATAT`
 
 Ok now let's trimm!
 
-`java -jar trimmomatic-0.33.jar SE yourFolder/combined.fastq combined_trimmed.fastq ILLUMINACLIP:adapters.fa:2:30:10 LEADING:3 TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:36`
+`java -jar Trimmomatic-0.33/trimmomatic-0.33.jar SE forward.fastq forward_trimmed.fastq ILLUMINACLIP:adapters.fa:2:30:10 LEADING:3 TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:36`
 
 ## Demultiplexing
 
