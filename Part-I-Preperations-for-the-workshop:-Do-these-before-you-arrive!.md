@@ -50,6 +50,10 @@ What is git? Git is a version control protocol that would be very helpful when y
 
 `git clone https://github.com/melisakman/TranscriptomicsWorkshopZA.git`
 
+and the pipeline we will follow is on this website. You will see the steps on the right side and we will go over all these together.
+
+https://github.com/melisakman/TranscriptomicsWorkshopZA/wiki
+
 Now you should have this folder with the data and some manuals and scripts.
 
 ## Downloading the programs to use
