@@ -14,10 +14,11 @@ The next step here is to do an abundance estimation and filter out the contigs t
 
 `align_and_estimate_abundance.pl --transcripts assembly1/Trinity.fasta --seqType fa --left forward.fasta --right reverse.fasta --est_method RSEM --aln_method bowtie2 --debug --output_dir RSEM --trinity_mode --prep_reference`
 
-Now your assembly is ready to be annotated. I do this with BLAST. Again, we are not going to do this in this workshop but here are the scripts in case you would like to do this.
+Now your assembly is ready to be annotated. I do this with BLAST. Again, we are not going to do this in this workshop but here are the scripts in case you would like to do this. We will first select an organisms that is nicely annotated to use as a reference to map our contigs to. Then by using the genome or the reference transcriptome of this species we will construct a database.
 
+`makeblastdb -in yourAnnotatedOrganism.fasta -input_type fasta -dbtype nucl -title reference -out reference`
 
-
+`blastn -query Trinity.fasta -db /home/makman/trinity_final/blast/databases/TAIR10 -word_size 11 -gapopen 5 -gapextend 2 -reward 2 -penalty -3 -template_type coding -template_length 18 -window_size 40 -outfmt "7 qseqid qlen sseqid slen evalue bitscore score length pident nident mismatch positive gapopen gaps" -out /home/makman/trinity_final/blast/results/19popF2I2toATESTdb.csv
 
 
 
