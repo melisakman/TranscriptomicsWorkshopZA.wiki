@@ -81,33 +81,9 @@ Ok now let's trimm!
 In case you multiplexed your libraries (and I bet you did), fastx toolkit has a perl script to demultiplex them. See http://hannonlab.cshl.edu/fastx_toolkit/commandline.html#fastx_barcode_splitter_usage
 Please read the instructions and create your barcode sequences. It might come handy to include some keywords in your naming for barcodes such as treatments, populations, sampling day etc. Do not forget to add the specific sample codes. It looks something like this:
 
-`cat combined_trimmed.fastq | fastx_barcode_splitter.pl --bcfile barcodes.txt --bol --prefix Exp1 --suffix .fastq --mismatches 1`
+`cat forward_trimmed.fastq | fastxToolkit/fastx_barcode_splitter.pl --bcfile barcodes.txt --bol --prefix forward_ --suffix .fastq --mismatches 1`
 
 Here you can change a few things such as --bol, --prefix, --mismatches. For more info on options, read the manual.
 
 This will create several files with your barcode names and an additional unmatched file where the program could not find any barcode sequences. When the codes finishes running it will print the number of mapped reads for each barcode. Examine this to see if your samples were evenly sequenced.
-
-## Mapping the reads to a reference
-
-I assume that you already have a reference genome or transcriptome, or you have created one de-novo already. Now we are going to map our reads to this reference by using BWA-mem. First we need to create an index that is going to be used by BWA (http://bio-bwa.sourceforge.net/bwa.shtml).
-
-`bwa index -p yourindex -a is yourreference.fasta`
-
-`bwa mem -t 16 -a yourindex /home/makman/ProExp/Demultiplexed/ALMA4/demultiplexed_sample1.fastq > demultiplexed_sample1.sam`
-
-Repeat this for all your samples.
-
-## Sorting sam files and removing secondary alignments 
-
-Now we have created SAM files for all of our multiplexed samples and will be converting them to BAM files with these amazing set of tools (http://samtools.sourceforge.net/samtools.shtml). We will also remove any alignments which are not primary to avoid secondary, tertiary counts for these reads.
-
-`samtools view -bS -F 0x0100 demultiplexed_sample1.sam | samtools sort -m 30000000000 - demultiplexed_sample1_sorted`
-
-There is no consensus over this but ome people like to remove duplicate reads before they start differential gene expression. I do not do this since it is hard to decide what is duplicated or not with SE data. Now let's convert them back to SAM format
-
-`samtools view -h demultiplexed_sample1_sorted.bam > demultiplexed_sample1_sorted.sam`
-
-At this step you now have several copies of your data in different formats or structures. You might want to delete some of these files if you are clogging your harddisk or your space on a cluster. I would keep the original fastq.gz files together with these sorted SAM files.
-
-
 
