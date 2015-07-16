@@ -3,7 +3,7 @@ You can do many many things with this data set. It is like a community trait dat
 
 ## First things first (see edgeR_script.R)
 
-- Open R and load packages edgeR and limma (hopefully you have installed these before you came)
+- Open R and load the package edgeR (hopefully you have installed this before you came)
 - Load your data
 - Create DGEList object
 - Normalize your libraries
@@ -16,5 +16,5 @@ You can do many many things with this data set. It is like a community trait dat
 
 ## Are there differentially expressed genes between populations?
 
-Let's first do an ANOVA-like analysis to detect genes that show variation between populations. And then, have a look at simple regressions between environmental variables and traits gene by gene. This is not a very optimal way to do this type of analysis and there are better ways to reveal pathways/genes that correlate with the source population environment and/or sibling traits. We will look at it tomorrow.
+Let's first do an ANOVA-like analysis to detect genes that show variation between populations. And then, have a look at simple regressions between environmental variables and traits gene by gene. This is not a very optimal way to do this type of analysis and there are better ways to reveal pathways/genes that correlate with the source population environment and/or sibling traits. We will look at it if we have time.
  
