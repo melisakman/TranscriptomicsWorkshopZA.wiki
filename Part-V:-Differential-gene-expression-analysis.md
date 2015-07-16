@@ -3,7 +3,7 @@ You can do many many things with this data set. It is like a community trait dat
 
 ## First things first (see edgeR_script.R)
 
-- Open R and load packages edgeR and limma (we installed these on Tuesday)
+- Open R and load packages edgeR and limma (hopefully you have installed these before you came)
 - Load your data
 - Create DGEList object
 - Normalize your libraries
