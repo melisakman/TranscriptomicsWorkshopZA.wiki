@@ -50,21 +50,24 @@ These might be in 1 file or multiple to enable faster download process. In order
 
 I use fastqc for quality control. See http://www.bioinformatics.babraham.ac.uk/projects/fastqc/
 
-For Mac simply download the dmg file and open the app. It is pretty intuitive to use. In case you would like to run it from command line:
+For Mac simply download the dmg file and open the app. It is pretty intuitive to use. It shoudl also have a graphical interface for Linux and Windows.
+
+In case you would like to run it from command line:
 
 `fastqc forward.fastq reverse.fastq`
 
 This will produce a few stats for you to look at. 
 
-Since this is your raw data it might not look perfect, you will have some weird things going on especially at the start (up to 10 bp) which possibly arises from the random hexamers you are using for cDNA synthesis. Never mind these, we will trim them later.
+Since this is your raw data it might not look perfect, you will have some weird things going on especially at the start (up to 10 bp) which possibly arises from the random hexamers you are using for cDNA synthesis. Never mind these. They do not cause a problem in the downstream analyses.
 
 ## Quality trimming
 
-I use trimmomatic to trim adapter sequences and low quality reads. Let's first unzip the files. 
+The sequencing files usually come in zipped format with the ".gz" extension. In our case the file is already unzipped since we are only using a small dataset. In case they are zipped, you unzip them like this:
 
-`gzip combined.fastq.gz`
+`gzip forward.fastq.gz`
 
-and create the adapter file. This is basically a fasta file with your 2 adapter sequences. Looks like this:
+You need an adapter file. Sometimes there is adapter contamination in your samples, trimmomatic trims them also. This is basically a fasta file with your 2 adapter sequences. Looks like this:
+
 adapters.fa:
 
 `>adapter1
@@ -76,10 +79,18 @@ Ok now let's trimm!
 
 `java -jar Trimmomatic-0.33/trimmomatic-0.33.jar SE forward.fastq forward_trimmed.fastq ILLUMINACLIP:adapters.fa:2:30:10 LEADING:3 TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:36`
 
+This takes a couple of minutes on a not-so-good laptop. If you do "ls" in your folder, you will see that there is a new file called forward_trimmed.fastq. This is your new trimmed sequence data. We can now check the quality for both the trimmed and the raw data side by side and look at the differences. You can basically add the new trimmed file on the fastqc app. You will notice slight differences such as reduced number of reads since some are trimmed from the dataset and also size distribution is changed, since bad bases are trimmed from start and end of the reads. Let's go to fastqc website for some really bad sequencing run here:
+
+http://www.bioinformatics.babraham.ac.uk/projects/fastqc/
+
 ## Demultiplexing
 
-In case you multiplexed your libraries (and I bet you did), fastx toolkit has a perl script to demultiplex them. See http://hannonlab.cshl.edu/fastx_toolkit/commandline.html#fastx_barcode_splitter_usage
-Please read the instructions and create your barcode sequences. It might come handy to include some keywords in your naming for barcodes such as treatments, populations, sampling day etc. Do not forget to add the specific sample codes. It looks something like this:
+In case you multiplexed your libraries (and I bet you did, if not you should), fastx toolkit has a perl script to demultiplex them. See http://hannonlab.cshl.edu/fastx_toolkit/commandline.html#fastx_barcode_splitter_usage
+Please read the instructions and create your barcode sequences. It might come handy to include some keywords in your naming for barcodes such as treatments, populations, sampling day etc. Do not forget to add the specific sample codes. This file is called "adapters.fa" in the RNA-seq folder. It has the sample names on 1 column and the barcode sequences on the other. We are using a program from the fastx tool kit. This tool kit have some really handy things for modifying fastq files. Have a look at the website:
+
+http://hannonlab.cshl.edu/fastx_toolkit/
+
+The code for running the demultiplexer is something like this:
 
 `cat forward_trimmed.fastq | fastxToolkit/fastx_barcode_splitter.pl --bcfile barcodes.txt --bol --prefix forward_ --suffix .fastq --mismatches 1`
 
@@ -87,3 +98,6 @@ Here you can change a few things such as --bol, --prefix, --mismatches. For more
 
 This will create several files with your barcode names and an additional unmatched file where the program could not find any barcode sequences. When the codes finishes running it will print the number of mapped reads for each barcode. Examine this to see if your samples were evenly sequenced.
 
+This takes something like 5-10 minutes. Time for a quick break if you need one!
+
+You can copy and paste these on excell and have a look at the percentage of your reads per sample and decide which ones you want to keep for further analyses. There is really no consensus in this.
