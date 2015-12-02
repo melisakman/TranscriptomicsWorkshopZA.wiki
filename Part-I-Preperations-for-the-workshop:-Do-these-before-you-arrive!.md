@@ -23,6 +23,10 @@ We will be using the terminal window quite a lot in this workshop. If you are no
 
 `less filename` # will show a short portion of the file. you can scrol with arrows. this is extra handy when you are dealing with files that are too large to open them all.
 
+`head -n 50 filename` #will show the first 50 lines from that file
+
+`tail -n 50 filename` #will similarly show you the bottom 50 lines
+
 `cd ../..` # change to 2 higher directory
 
 `cp filename` # copy file
