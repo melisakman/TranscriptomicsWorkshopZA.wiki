@@ -21,6 +21,8 @@ We will be using the terminal window quite a lot in this workshop. If you are no
 
 `cd ..` # change to one higher directory
 
+`less filename` # will show a short portion of the file. you can scrol with arrows. this is extra handy when you are dealing with files that are too large to open them all.
+
 `cd ../..` # change to 2 higher directory
 
 `cp filename` # copy file
